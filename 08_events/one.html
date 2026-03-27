@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Html Events</title>
+</head>
+
+<body style="background-color: #414141; color: aliceblue;">
+    <div>Amazing img</div>
+    <ul id="image">
+        <li><img width="200px" src="\08_events\img_linkdin.jpg.jpg" alt="linkdin"></li>
+        <li><img width="200px" src="\08_events\JAI SHREE RAM.jpg" id="jai" alt="jaiShreeRam"></li>
+        <li><img width="200px" src="\08_events\jp.png" alt="jp"></li>
+        <li><img width="200px" src="\08_events\photoR.jpg" alt="photoR"></li>
+        <li><a style="color:#fff; text-decoration-line: none;" href="https://google.com" id="google">Google</a></li>
+    </ul>
+</body>
+<script>
+    // document.getElementById('jai').onclick = function(){
+    //     alert("Jai Shree Ram");
+    // }
+    // attachEvent()
+    // jQuery -on
+    // document.getElementById('jai').addEventListener('click', function(){
+    //     alert("Jai Shree Ram");
+    // })
+     //type, timestamp (important interview), defaultPrevented
+    // target, toElement, srcElement, currentTarget
+    // clientX, clientY, screenX, screenY
+    // altKey, ctrlKey, shiftkey, keyCode
+//     document.getElementById('image').addEventListener('click', function(e){
+//         console.log("clicked inside the ul");
+//     }, false);
+//    document.getElementById('jai').addEventListener('click', function(e){
+//     console.log("Jai Shree Ram ji...");
+//     e.stopPropagation()
+//    }, false)
+
+//    document.getElementById('google').addEventListener('click', function(e){
+//     console.log("google clicked");
+//     e.preventDefault();
+//     e.stopPropagation();
+//    }, false)
+
+document.querySelector('#image').addEventListener('click', function(e){
+    console.log(e.target.tagName);
+    if(e.target.tagName==='IMG'){
+        console.log(e.target.id);
+    let removeIt= e.target.parentNode;
+    removeIt.remove();
+    }
+})
+</script>
+
+</html>

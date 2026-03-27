@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub API</title>
+</head>
+
+<body style="background-color: #212121; color: #fff;">
+    <div id="user">Api Jai Parkash</div>
+
+    <script>
+        const requestUrl = 'https://api.github.com/users/jpyadavv';
+        const xhr = new XMLHttpRequest();
+
+        let userData; // store API data
+
+        xhr.open('GET', requestUrl);
+
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === 4) {
+                userData = JSON.parse(this.responseText);
+
+                console.log(userData);
+                console.log("Followers:", userData.followers);
+            }
+        };
+
+        xhr.send();
+
+        document.querySelector('#user').addEventListener('click', function () {
+            if (userData) {
+                console.log("Followers:", userData.followers);
+                console.log("Name:", userData.name);
+            } else {
+                console.log("Data not loaded yet...");
+            }
+        });
+    </script>
+</body>
+</html>

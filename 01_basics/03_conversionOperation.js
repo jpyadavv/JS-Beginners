@@ -37,3 +37,19 @@ console.log("1" + 2);
 console.log(1 + "2");
 console.log("1" + 2 + 2);
 console.log(1 + 2 +"2");
+
+console.log(+true);
+console.log(+"");
+
+
+
+//Prefix and Postfix
+let gameCounter=100;
+gameCounter++;
+console.log(gameCounter);//101
+++gameCounter
+console.log(gameCounter); //102
+gameCounter--
+console.log(gameCounter);//101
+--gameCounter
+console.log(gameCounter); //100
